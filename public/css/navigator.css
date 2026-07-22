@@ -56,6 +56,12 @@ h1{
 .video{
 	background-image: url("./icons/video.svg");
 }
+.audio{
+	background-image: url("./icons/audio.svg");
+}
+.pdf{
+	background-image: url("./icons/pdf.svg");
+}
 .file{
 	background-image: url("./icons/file2.svg");
 }
@@ -100,8 +106,80 @@ h1{
     max-height: 95%;
     transform: translate(-50%, -50%);
 }
+#popShow audio{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 80%;
+    max-width: 500px;
+    transform: translate(-50%, -50%);
+}
+.pdfFrame{
+    position: fixed;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    height: calc(100% - 60px);
+    border: none;
+    background-color: #fff;
+}
 #download{
 	display: none;
+}
+.navMedia{
+    display: none;
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 50px;
+    height: 60px;
+    line-height: 60px;
+    text-align: center;
+    color: #fff;
+    font-size: 30px;
+    font-family: Arial, Verdana;
+    background-color: rgba(0,0,0,0.4);
+    cursor: pointer;
+    user-select: none;
+}
+.navMedia:hover{
+    background-color: rgba(0,0,0,0.7);
+}
+#prevMedia{
+    left: 0;
+    border-radius: 0 6px 6px 0;
+}
+#nextMedia{
+    right: 0;
+    border-radius: 6px 0 0 6px;
+}
+#zoomControls{
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+.zoomBtn{
+    display: inline-block;
+    width: 44px;
+    height: 44px;
+    margin: 0 5px;
+    line-height: 44px;
+    text-align: center;
+    color: #fff;
+    font-size: 28px;
+    font-family: Arial, Verdana;
+    background-color: rgba(0,0,0,0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    user-select: none;
+}
+.zoomBtn:hover{
+    background-color: rgba(0,0,0,0.8);
 }
 #fecharPopShow{
     display: inline-block;

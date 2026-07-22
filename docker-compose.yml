@@ -1,0 +1,10 @@
+services:
+  navigator:
+    build: .
+    ports:
+      - "${APP_PORT:-8080}:80"
+    env_file: .env
+    volumes:
+      # Host folder mounted read-only. NAVIGATOR_ROOTS must point inside /data.
+      - "${DATA_DIR:-./shared}:/data:ro"
+    restart: unless-stopped
