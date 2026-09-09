@@ -1,0 +1,4 @@
+Arquivo de texto simples.
+
+Serve para conferir que .txt abre no visualizador mesmo sem
+uma linguagem para destacar.

@@ -14,6 +14,20 @@ final class Navigator
     private const IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'svg', 'webp', 'tif', 'bmp'];
     private const AUDIO_EXTENSIONS = ['mp3', 'wav', 'ogg', 'flac', 'm4a', 'aac'];
     private const PDF_EXTENSIONS = ['pdf'];
+    private const TEXT_EXTENSIONS = [
+        'txt', 'log', 'md', 'markdown', 'csv', 'tsv', 'json', 'xml', 'yml', 'yaml',
+        'toml', 'ini', 'conf', 'cfg', 'env', 'sql', 'sh', 'bash', 'zsh', 'php',
+        'js', 'mjs', 'ts', 'jsx', 'tsx', 'css', 'scss', 'less', 'html', 'htm',
+        'py', 'rb', 'go', 'rs', 'java', 'kt', 'c', 'h', 'cpp', 'hpp', 'cs',
+        'swift', 'lua', 'pl', 'r', 'dart', 'vue', 'svelte', 'diff', 'patch',
+        'gitignore', 'dockerignore',
+    ];
+
+    /** Extensionless files whose name alone identifies them as text. */
+    private const TEXT_BASENAMES = [
+        'dockerfile', 'makefile', 'license', 'readme', 'changelog', 'procfile',
+        '.env', '.gitignore', '.dockerignore',
+    ];
 
     /** @param list<array{label: string, path: string}> $roots */
     public function __construct(private array $roots)
@@ -82,7 +96,7 @@ final class Navigator
     /**
      * Lists a directory, split into folders and files.
      *
-     * @return array{folders: list<array{url: string, name: string}>, files: list<array{path: string, url: string, name: string, type: string}>}
+     * @return array{folders: list<array{url: string, name: string}>, files: list<array{path: string, url: string, name: string, ext: string, type: string}>}
      */
     public function listDir(string $path): array
     {
@@ -118,12 +132,15 @@ final class Navigator
                 $type = 'audio';
             } elseif (in_array($ext, self::PDF_EXTENSIONS, true)) {
                 $type = 'pdf';
+            } elseif (self::isText($name, $ext, $full)) {
+                $type = 'text';
             }
 
             $files[] = [
                 'path' => $full,
                 'url' => self::base64UrlEncode($full),
                 'name' => $name,
+                'ext' => $ext,
                 'type' => $type,
             ];
         }
@@ -133,6 +150,29 @@ final class Navigator
         usort($files, static fn ($a, $b) => strnatcasecmp($a['name'], $b['name']));
 
         return ['folders' => $folders, 'files' => $files];
+    }
+
+    /**
+     * Text/source files: known extension, known extensionless name, or — only
+     * as a last resort for files with no extension — a text/* mime sniff.
+     */
+    private static function isText(string $name, string $ext, string $full): bool
+    {
+        if (in_array($ext, self::TEXT_EXTENSIONS, true)) {
+            return true;
+        }
+
+        if (in_array(strtolower($name), self::TEXT_BASENAMES, true)) {
+            return true;
+        }
+
+        if ($ext !== '') {
+            return false;
+        }
+
+        $mime = @mime_content_type($full);
+
+        return $mime !== false && str_starts_with($mime, 'text/');
     }
 
     /**

@@ -1,18 +1,25 @@
 import createLightbox from './lightbox.js';
 
-var SELECTOR = '.image, .video, .audio, .pdf';
+var SELECTOR = '.image, .video, .audio, .pdf, .text';
 
 function typeOf(el) {
     if (el.classList.contains('video')) return 'video';
     if (el.classList.contains('audio')) return 'audio';
     if (el.classList.contains('pdf')) return 'pdf';
+    if (el.classList.contains('text')) return 'text';
     return 'image';
 }
 
 var nodes = document.querySelectorAll(SELECTOR);
 
 var media = Array.prototype.map.call(nodes, function (el) {
-    return { path: el.dataset.path, type: typeOf(el) };
+    return {
+        path: el.dataset.path,
+        id: el.dataset.id,
+        name: el.dataset.name,
+        ext: el.dataset.ext,
+        type: typeOf(el)
+    };
 });
 
 var lightbox = createLightbox(media);

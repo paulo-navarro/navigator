@@ -2,12 +2,15 @@
 
 A simple web file navigator, for those moments when you need to display the
 contents of some folders online. Point it at one or more directories and it
-serves a browsable listing with inline preview for images/videos and download
-links for everything else.
+serves a browsable listing with inline preview for images, videos, audio, PDFs
+and text/source files (with syntax highlighting), plus download links for
+everything else.
 
 ## Stack
 
 - PHP 8.3 (no framework, no jQuery — vanilla JS on the frontend)
+- highlight.js, marked and DOMPurify vendored in `public/js/vendor/` (no CDN,
+  loaded on demand — the listing page itself downloads none of them)
 - Runs on Apache via Docker
 - Folders to display are configured through a `.env` file (supports a list)
 
@@ -45,6 +48,18 @@ docker compose up --build
 
 Then open <http://localhost:8080>. The home screen lists each configured folder;
 click one to browse it.
+
+## Text preview
+
+Text and source files open in the same lightbox as the other media, with syntax
+highlighting, line numbers and an icon toolbar (hover for the tooltip): copy the
+whole file, toggle word wrap (also the `w` key) and, for `.md` files, switch
+between the highlighted source and the rendered markdown.
+
+Contents are served by `text.php` as JSON and inserted with `textContent`, never
+as HTML, so a file can never inject markup into the page. Files are capped at
+2 MB: anything bigger is shown truncated, with a warning and the download link
+still available. Binary files are refused rather than dumped on screen.
 
 ## Security
 

@@ -72,7 +72,7 @@ function e(string $value): string
                 <a class="folder" href="?f=<?= e($folder['url']) ?>"><?= e($folder['name']) ?></a>
             <?php endforeach; ?>
             <?php foreach ($listing['files'] as $file): ?>
-                <div class="<?= e($file['type']) ?>" data-path="./download.php?d=<?= e($file['url']) ?>&amp;inline=1">
+                <div class="<?= e($file['type']) ?>" data-path="./download.php?d=<?= e($file['url']) ?>&amp;inline=1" data-id="<?= e($file['url']) ?>" data-name="<?= e($file['name']) ?>" data-ext="<?= e($file['ext']) ?>">
                     <div><?= e($file['name']) ?></div>
                     <div>
                         <a class="ico download" href="./download.php?d=<?= e($file['url']) ?>" target="download"></a>

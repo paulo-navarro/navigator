@@ -2,12 +2,14 @@ import imageRenderer from './renderers/image.js';
 import videoRenderer from './renderers/video.js';
 import audioRenderer from './renderers/audio.js';
 import pdfRenderer from './renderers/pdf.js';
+import textRenderer from './renderers/text.js';
 
 var RENDERERS = {
     image: imageRenderer,
     video: videoRenderer,
     audio: audioRenderer,
-    pdf: pdfRenderer
+    pdf: pdfRenderer,
+    text: textRenderer
 };
 
 export default function createLightbox(media) {
