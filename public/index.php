@@ -40,6 +40,13 @@ function e(string $value): string
     <title><?= e($title) ?></title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        try {
+            if (localStorage.getItem('navigator.view') === 'gallery') {
+                document.documentElement.className = 'galleryView';
+            }
+        } catch (e) {}
+    </script>
     <script type="module" src="./js/navigator.js"></script>
     <link rel="stylesheet" type="text/css" href="./css/navigator.css">
 </head>
@@ -56,15 +63,18 @@ function e(string $value): string
             <?php endforeach; ?>
         </div>
     <?php else: ?>
-        <div id="breadcrumbs">
-            <a href="./">home</a>
-            <?php foreach ($breadcrumbs as $crumb): ?>
-                <?php if ($crumb['url'] !== null): ?>
-                    <a href="?f=<?= e($crumb['url']) ?>"><?= e($crumb['name']) ?></a>
-                <?php else: ?>
-                    <span><?= e($crumb['name']) ?></span>
-                <?php endif; ?>
-            <?php endforeach; ?>
+        <div id="topBar">
+            <div id="breadcrumbs">
+                <a href="./">home</a>
+                <?php foreach ($breadcrumbs as $crumb): ?>
+                    <?php if ($crumb['url'] !== null): ?>
+                        <a href="?f=<?= e($crumb['url']) ?>"><?= e($crumb['name']) ?></a>
+                    <?php else: ?>
+                        <span><?= e($crumb['name']) ?></span>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            </div>
+            <span id="viewToggle" role="button" title="Ver em galeria" aria-label="Ver em galeria"></span>
         </div>
 
         <div class="list">
@@ -72,10 +82,12 @@ function e(string $value): string
                 <a class="folder" href="?f=<?= e($folder['url']) ?>"><?= e($folder['name']) ?></a>
             <?php endforeach; ?>
             <?php foreach ($listing['files'] as $file): ?>
-                <div class="<?= e($file['type']) ?>" data-path="./download.php?d=<?= e($file['url']) ?>&amp;inline=1" data-id="<?= e($file['url']) ?>" data-name="<?= e($file['name']) ?>" data-ext="<?= e($file['ext']) ?>">
-                    <div><?= e($file['name']) ?></div>
-                    <div>
-                        <a class="ico download" href="./download.php?d=<?= e($file['url']) ?>" target="download"></a>
+                <div class="<?= e($file['type']) ?>" data-path="./download.php?d=<?= e($file['url']) ?>&amp;inline=1" data-id="<?= e($file['url']) ?>" data-name="<?= e($file['name']) ?>" data-ext="<?= e($file['ext']) ?>"<?= $file['thumb'] ? ' data-thumb="1"' : '' ?>>
+                    <div class="meta">
+                        <div class="name"><?= e($file['name']) ?></div>
+                        <div class="actions">
+                            <a class="ico download" href="./download.php?d=<?= e($file['url']) ?>" target="download"></a>
+                        </div>
                     </div>
                 </div>
             <?php endforeach; ?>

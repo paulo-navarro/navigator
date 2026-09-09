@@ -8,7 +8,7 @@ everything else.
 
 ## Stack
 
-- PHP 8.3 (no framework, no jQuery — vanilla JS on the frontend)
+- PHP 8.3 with GD (no framework, no jQuery — vanilla JS on the frontend)
 - highlight.js, marked and DOMPurify vendored in `public/js/vendor/` (no CDN,
   loaded on demand — the listing page itself downloads none of them)
 - Runs on Apache via Docker
@@ -49,6 +49,28 @@ docker compose up --build
 Then open <http://localhost:8080>. The home screen lists each configured folder;
 click one to browse it.
 
+## Gallery mode
+
+The button on the right of the breadcrumb bar switches between the list and a
+grid of tiles. The choice is remembered per browser, so it carries over to the
+next folder and the next visit.
+
+In gallery mode, images get a real thumbnail (JPEG, PNG, GIF, WebP, BMP);
+everything else — video, audio, PDF, text, SVG — keeps its type icon.
+
+Thumbnails are generated on the fly by `thumb.php`, never stored: there is no
+cache directory to grow or prune, because `ETag`/`Last-Modified` put the cache
+in the browser instead. A folder of 100 phone photos costs roughly 1.5 MB
+against the ~350 MB of serving the originals scaled down by CSS, and avoids
+decoding a full-resolution bitmap per photo on the client.
+
+Images are refused above 40 megapixels (`getimagesize()` checks the header
+before anything is decoded, so a huge file cannot exhaust `memory_limit`), and
+EXIF orientation is applied so phone photos are not shown lying down. Anything
+that cannot be turned into a thumbnail simply falls back to its icon.
+
+List mode requests no thumbnails at all.
+
 ## Text preview
 
 Text and source files open in the same lightbox as the other media, with syntax
@@ -65,5 +87,13 @@ still available. Binary files are refused rather than dumped on screen.
 
 Requested paths are validated with `realpath()` and must resolve inside one of
 the configured roots, so downloads and navigation cannot escape them (no path
-traversal). The app is served from `public/`, keeping `.env` and `src/` out of
-the web root.
+traversal). `thumb.php` reuses that same check. The app is served from
+`public/`, keeping `.env` and `src/` out of the web root.
+
+Thumbnails are re-encoded by GD and always sent as `image/jpeg` with
+`X-Content-Type-Options: nosniff`, so the original bytes never reach the browser
+as a document.
+
+Note that every file under a configured root is readable, hidden ones included:
+point `NAVIGATOR_ROOTS` at folders you intend to share, not at a home or project
+directory.

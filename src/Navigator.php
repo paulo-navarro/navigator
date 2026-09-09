@@ -23,6 +23,9 @@ final class Navigator
         'gitignore', 'dockerignore',
     ];
 
+    /** Raster formats GD can turn into a thumbnail. SVG is out: GD can't read it. */
+    private const THUMBNAIL_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp'];
+
     /** Extensionless files whose name alone identifies them as text. */
     private const TEXT_BASENAMES = [
         'dockerfile', 'makefile', 'license', 'readme', 'changelog', 'procfile',
@@ -96,7 +99,7 @@ final class Navigator
     /**
      * Lists a directory, split into folders and files.
      *
-     * @return array{folders: list<array{url: string, name: string}>, files: list<array{path: string, url: string, name: string, ext: string, type: string}>}
+     * @return array{folders: list<array{url: string, name: string}>, files: list<array{path: string, url: string, name: string, ext: string, type: string, thumb: bool}>}
      */
     public function listDir(string $path): array
     {
@@ -142,6 +145,7 @@ final class Navigator
                 'name' => $name,
                 'ext' => $ext,
                 'type' => $type,
+                'thumb' => in_array($ext, self::THUMBNAIL_EXTENSIONS, true),
             ];
         }
 

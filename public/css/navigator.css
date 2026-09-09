@@ -33,17 +33,17 @@ h1{
 .list>div:hover, .list>a:hover{
 	background-color: #f5f5f5;
 }
-.list>div div{
+.list>div .name, .list>div .actions{
 	display: inline-block;
 	font-size: 14px;
 	vertical-align: middle;
 	margin: 0;
 	padding: 0 0 0 60px;
 }
-.list>div div:nth-child(1){
+.list>div .name{
 	width: calc(100% - 100px);
 }
-.list>div div:nth-child(2){
+.list>div .actions{
 	width: 100px;
 	text-align: right;
 }
@@ -75,6 +75,115 @@ h1{
 	width: 30px;
 	margin: 0 10px 0 0;
 	clear: both;
+}
+#topBar{
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+#topBar #breadcrumbs{
+	flex: 1;
+	min-width: 0;
+	overflow-x: auto;
+	white-space: nowrap;
+}
+#viewToggle{
+	display: block;
+	flex: none;
+	width: 34px;
+	height: 34px;
+	background-color: #fff;
+	background-image: url("./icons/view-grid.svg");
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 20px 20px;
+	border: 1px solid #ccc;
+	border-radius: 3px;
+	cursor: pointer;
+	user-select: none;
+}
+#viewToggle:hover{
+	background-color: #e8e8e8;
+}
+.galleryView #viewToggle{
+	background-image: url("./icons/view-list.svg");
+}
+
+.galleryView .list{
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+	gap: 12px;
+}
+.galleryView .list>div, .galleryView .list>a{
+	display: flex;
+	flex-direction: column;
+	padding: 0;
+	border: 1px solid #e5e5e5;
+	border-radius: 4px;
+	overflow: hidden;
+	background-position: center 34%;
+	background-size: auto 38%;
+}
+.galleryView .list>a{
+	min-height: 150px;
+	justify-content: flex-end;
+}
+.galleryView .list>div{
+	min-height: 150px;
+	font-size: 14px;
+	justify-content: flex-end;
+}
+.galleryView .list>div .meta{
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 8px;
+}
+.galleryView .list>div .name{
+	flex: 1;
+	min-width: 0;
+	width: auto;
+	padding: 0;
+	text-align: left;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.galleryView .list>div .actions{
+	flex: none;
+	width: auto;
+	padding: 0;
+	line-height: 0;
+}
+.galleryView .list>a{
+	padding: 6px 8px;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	text-align: center;
+}
+.galleryView .list>div .actions .ico{
+	margin: 0;
+	height: 20px;
+	width: 20px;
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: center;
+	opacity: 0.55;
+}
+.galleryView .list>div .actions .ico:hover{
+	opacity: 1;
+}
+.thumb{
+	display: none;
+}
+.galleryView .thumb{
+	display: block;
+	width: 100%;
+	height: 110px;
+	margin-bottom: auto;
+	object-fit: cover;
+	background-color: #fafafa;
 }
 .download{
 	background-image: url("./icons/download.svg");
@@ -382,7 +491,7 @@ h1{
 		padding:30px 0 30px 80px;
 		background-size: auto 70%;
 	}
-	.list>div div{
+	.list>div .name, .list>div .actions{
 		padding: 0 0 0 90px;
 		font-size: 30px;
 	}
@@ -400,5 +509,32 @@ h1{
 		width: 52px;
 		height: 52px;
 		background-size: 32px 32px;
+	}
+	#viewToggle{
+		width: 60px;
+		height: 60px;
+		background-size: 34px 34px;
+	}
+	.galleryView .list{
+		grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+	}
+	.galleryView .list>div, .galleryView .list>a{
+		min-height: 190px;
+		padding: 0;
+		font-size: 22px;
+	}
+	.galleryView .list>div .meta{
+		padding: 8px;
+	}
+	.galleryView .list>div .name{
+		padding: 0;
+		font-size: 22px;
+	}
+	.galleryView .list>div .actions .ico{
+		height: 30px;
+		width: 30px;
+	}
+	.galleryView .thumb{
+		height: 130px;
 	}
 }

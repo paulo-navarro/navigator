@@ -1,4 +1,5 @@
 import createLightbox from './lightbox.js';
+import createGallery from './gallery.js';
 
 var SELECTOR = '.image, .video, .audio, .pdf, .text';
 
@@ -30,3 +31,5 @@ nodes.forEach(function (el, index) {
         lightbox.show(index);
     });
 });
+
+createGallery();
