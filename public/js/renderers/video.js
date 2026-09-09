@@ -1,4 +1,3 @@
-// Video renderer: native <video> player, paused/cleaned up on unmount.
 var video = null;
 
 export default {

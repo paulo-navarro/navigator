@@ -1,4 +1,3 @@
-// Image renderer: <img> with scroll-to-zoom, +/- buttons and drag-to-pan.
 var MIN_SCALE = 1;
 var MAX_SCALE = 8;
 

@@ -1,6 +1,5 @@
 import createLightbox from './lightbox.js';
 
-// Openable media types map 1:1 to the CSS class the server assigns each entry.
 var SELECTOR = '.image, .video, .audio, .pdf';
 
 function typeOf(el) {
@@ -12,7 +11,6 @@ function typeOf(el) {
 
 var nodes = document.querySelectorAll(SELECTOR);
 
-// Ordered list of media in the current folder — drives the slideshow.
 var media = Array.prototype.map.call(nodes, function (el) {
     return { path: el.dataset.path, type: typeOf(el) };
 });
@@ -20,8 +18,8 @@ var media = Array.prototype.map.call(nodes, function (el) {
 var lightbox = createLightbox(media);
 
 nodes.forEach(function (el, index) {
-    var trigger = el.querySelector('div:first-child') || el;
-    trigger.addEventListener('click', function () {
+    el.addEventListener('click', function (event) {
+        if (event.target.closest('a')) return;
         lightbox.show(index);
     });
 });

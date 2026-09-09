@@ -1,4 +1,3 @@
-// Audio renderer: native <audio> player, paused/cleaned up on unmount.
 var audio = null;
 
 export default {

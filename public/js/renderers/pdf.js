@@ -1,5 +1,3 @@
-// PDF renderer: the browser's native PDF viewer inside an <iframe>.
-// item.path already points at download.php?...&inline=1, served as application/pdf.
 export default {
     type: 'pdf',
 

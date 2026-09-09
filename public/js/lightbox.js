@@ -3,7 +3,6 @@ import videoRenderer from './renderers/video.js';
 import audioRenderer from './renderers/audio.js';
 import pdfRenderer from './renderers/pdf.js';
 
-// type -> renderer. Adding a new file type = write a renderer and register it here.
 var RENDERERS = {
     image: imageRenderer,
     video: videoRenderer,
@@ -11,10 +10,6 @@ var RENDERERS = {
     pdf: pdfRenderer
 };
 
-/**
- * The lightbox shell: owns the popup, the slideshow navigation (arrows +
- * keyboard) and delegates the actual content to a per-type renderer.
- */
 export default function createLightbox(media) {
     var popShow = document.getElementById('popShow');
     var popContent = document.getElementById('popContent');
@@ -23,7 +18,7 @@ export default function createLightbox(media) {
     var next = document.getElementById('nextMedia');
 
     var current = -1;
-    var active = null; // the currently mounted renderer
+    var active = null;
 
     function render(item) {
         if (active) {
@@ -45,14 +40,13 @@ export default function createLightbox(media) {
             return;
         }
         if (index < 0) {
-            index = media.length - 1; // wrap to last
+            index = media.length - 1;
         } else if (index >= media.length) {
-            index = 0; // wrap to first
+            index = 0;
         }
         current = index;
         render(media[current]);
         popShow.style.display = 'block';
-        // Hide arrows when there's only a single item.
         var visibility = media.length > 1 ? 'block' : 'none';
         prev.style.display = visibility;
         next.style.display = visibility;
@@ -72,9 +66,6 @@ export default function createLightbox(media) {
     next.addEventListener('click', function () { show(current + 1); });
     close.addEventListener('click', clear);
 
-    // Click on the backdrop (outside the media/controls) closes the lightbox.
-    // We track the press position so dragging to pan an image never counts as
-    // a backdrop click.
     var downX = 0;
     var downY = 0;
     popShow.addEventListener('mousedown', function (event) {
@@ -83,7 +74,7 @@ export default function createLightbox(media) {
     });
     popShow.addEventListener('click', function (event) {
         if (event.target !== popShow) {
-            return; // clicked the media, an arrow, a zoom button, etc.
+            return;
         }
         var moved = Math.abs(event.clientX - downX) + Math.abs(event.clientY - downY);
         if (moved < 6) {
@@ -93,7 +84,7 @@ export default function createLightbox(media) {
 
     document.addEventListener('keydown', function (event) {
         if (current === -1) {
-            return; // lightbox closed
+            return;
         }
         if (event.key === 'ArrowRight') {
             show(current + 1);

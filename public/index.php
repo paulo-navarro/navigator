@@ -83,7 +83,7 @@ function e(string $value): string
     <?php endif; ?>
 
     <div id="popShow">
-        <div><span id="fecharPopShow">x</span></div>
+        <div><span id="fecharPopShow" role="button" aria-label="Fechar"></span></div>
         <span id="prevMedia" class="navMedia" aria-label="Anterior">&#10094;</span>
         <div id="popContent"></div>
         <span id="nextMedia" class="navMedia" aria-label="Próximo">&#10095;</span>
