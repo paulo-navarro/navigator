@@ -26,7 +26,7 @@ cp .env.example .env
 | ----------------- | --------------------------------------------------------------------------- |
 | `NAVIGATOR_ROOTS` | Comma-separated list of folders to show. Each entry is `path` or `Label=path`. |
 | `DATA_DIR`        | Host folder mounted read-only at `/data` in the container.                  |
-| `APP_PORT`        | Public port on the host (default `8080`).                                   |
+| `APP_PORT`        | Public port on the host (default `8086`; 8080 é da personal_page).                                   |
 
 `NAVIGATOR_ROOTS` paths are resolved **inside the container**, so they must live
 under `/data`. Example showing two folders:
@@ -34,7 +34,7 @@ under `/data`. Example showing two folders:
 ```dotenv
 NAVIGATOR_ROOTS=Fotos=/data/fotos,Vídeos=/data/videos
 DATA_DIR=/home/me/media
-APP_PORT=8080
+APP_PORT=8086
 ```
 
 Here the host folder `/home/me/media` is mounted at `/data`, so `Fotos` maps to
@@ -46,7 +46,7 @@ Here the host folder `/home/me/media` is mounted at `/data`, so `Fotos` maps to
 docker compose up --build
 ```
 
-Then open <http://localhost:8080>. The home screen lists each configured folder;
+Then open <http://localhost:8086>. The home screen lists each configured folder;
 click one to browse it.
 
 ## Gallery mode
